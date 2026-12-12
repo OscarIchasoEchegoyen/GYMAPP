@@ -1,9 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-selector-inferior',
-  styleUrl: './selector-inferior.scss',
+  imports: [],
   templateUrl: './selector-inferior.html',
+  styleUrl: './selector-inferior.scss'
 })
-export class SelectorInferior {}
+export class SelectorInferior {
+
+  @Input() paginaActiva: 'actividades' | 'monitores' = 'actividades';
+
+  @Output() paginaCambiada = new EventEmitter<'actividades' | 'monitores'>();
+
+  cambiarPagina(pagina: 'actividades' | 'monitores') {
+    this.paginaCambiada.emit(pagina);
+  }
+
+}

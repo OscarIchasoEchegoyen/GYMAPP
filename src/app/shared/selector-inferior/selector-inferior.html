@@ -1,1 +1,21 @@
-<p>selector-inferior works!</p>
+<nav class="selector-inferior">
+
+  <button
+    class="opcion"
+    [class.activa]="paginaActiva === 'actividades'"
+    (click)="cambiarPagina('actividades')"
+  >
+    <span class="icono">📅</span>
+    <span>Actividades</span>
+  </button>
+
+  <button
+    class="opcion"
+    [class.activa]="paginaActiva === 'monitores'"
+    (click)="cambiarPagina('monitores')"
+  >
+    <span class="icono">👥</span>
+    <span>Monitores</span>
+  </button>
+
+</nav>

@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.contenido {
+  min-height: calc(100vh - 160px);
+  padding: 20px;
+  padding-bottom: 95px;
+}
