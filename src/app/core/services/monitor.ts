@@ -1,3 +1,4 @@
+
 import { Injectable } from '@angular/core';
 import { Monitor } from '../models/monitor';
 
@@ -11,38 +12,38 @@ export class MonitorService {
   private monitoresIniciales: Monitor[] = [
     {
       id: 1,
-      name: 'Carlos García',
+      name: 'Carlos Garcia',
       email: 'carlos@example.com',
       phone: '600123456',
-      photo: 'https://randomuser.me/api/portraits/men/32.jpg'
+      photo: ''
     },
     {
       id: 2,
-      name: 'Laura Martínez',
+      name: 'Laura Martinez',
       email: 'laura@example.com',
       phone: '600234567',
-      photo: 'https://randomuser.me/api/portraits/women/44.jpg'
+      photo: ''
     },
     {
       id: 3,
-      name: 'Javier López',
+      name: 'Javier Lopez',
       email: 'javier@example.com',
       phone: '600345678',
-      photo: 'https://randomuser.me/api/portraits/men/46.jpg'
+      photo: ''
     },
     {
       id: 4,
-      name: 'Ana Fernández',
+      name: 'Ana Fernandez',
       email: 'ana@example.com',
       phone: '600456789',
-      photo: 'https://randomuser.me/api/portraits/women/68.jpg'
+      photo: ''
     },
     {
       id: 5,
-      name: 'David Sánchez',
+      name: 'David Sanchez',
       email: 'david@example.com',
       phone: '600567890',
-      photo: 'https://randomuser.me/api/portraits/men/75.jpg'
+      photo: ''
     }
   ];
 
@@ -50,7 +51,7 @@ export class MonitorService {
     this.inicializarMonitores();
   }
 
-  private inicializarMonitores() {
+  private inicializarMonitores(): void {
     const datosGuardados = localStorage.getItem(this.claveLocalStorage);
 
     if (datosGuardados === null) {
@@ -61,7 +62,7 @@ export class MonitorService {
   obtenerMonitores(): Monitor[] {
     const datosGuardados = localStorage.getItem(this.claveLocalStorage);
 
-    if (datosGuardados) {
+    if (datosGuardados !== null) {
       try {
         return JSON.parse(datosGuardados) as Monitor[];
       } catch {
@@ -72,7 +73,7 @@ export class MonitorService {
     return [...this.monitoresIniciales];
   }
 
-  guardarMonitores(monitores: Monitor[]) {
+  guardarMonitores(monitores: Monitor[]): void {
     localStorage.setItem(
       this.claveLocalStorage,
       JSON.stringify(monitores)

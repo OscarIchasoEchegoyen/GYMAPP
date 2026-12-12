@@ -1,69 +1,51 @@
+
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Monitor } from '../../core/models/monitor';
+import { MonitorService } from '../../core/services/monitor';
 import { Modal } from '../../shared/modal/modal';
 import { Buscador } from '../../shared/buscador/buscador';
 
-interface MonitorPrueba {
-  id: number;
-  nombre: string;
-  email: string;
-  telefono: string;
-}
-
 @Component({
   selector: 'app-monitores',
-  imports: [Modal, Buscador],
+  imports: [Modal, Buscador, FormsModule],
   templateUrl: './monitores.html',
   styleUrl: './monitores.scss'
 })
 export class Monitores {
 
-  monitores: MonitorPrueba[] = [
-    {
-      id: 1,
-      nombre: 'Miguel Goyena',
-      email: 'miguel_goyena@cuatrovientos.org',
-      telefono: '642331413'
-    },
-    {
-      id: 2,
-      nombre: 'Lourdes Dominguez',
-      email: 'ldominguez@gmail.com',
-      telefono: '642331413'
-    },
-    {
-      id: 3,
-      nombre: 'Joaquin Rodriguez',
-      email: 'jrodr@hotmail.es',
-      telefono: '642331413'
-    },
-    {
-      id: 4,
-      nombre: 'Monitor de prueba',
-      email: 'monitor@gmail.com',
-      telefono: '642331413'
-    }
-  ];
+  monitores: Monitor[] = [];
 
   terminoBusqueda: string = '';
   indiceActual: number = 0;
   modalAbierto: boolean = false;
 
-  get monitoresFiltrados(): MonitorPrueba[] {
+  nuevoMonitor = {
+    name: '',
+    email: '',
+    phone: ''
+  };
+
+  constructor(private monitorService: MonitorService) {
+    this.monitores = this.monitorService.obtenerMonitores();
+  }
+
+  get monitoresFiltrados(): Monitor[] {
     return this.monitores.filter(monitor =>
-      monitor.nombre.toLowerCase().includes(
+      monitor.name.toLowerCase().includes(
         this.terminoBusqueda.toLowerCase()
       )
     );
   }
 
-  get monitoresVisibles(): MonitorPrueba[] {
+  get monitoresVisibles(): Monitor[] {
     const lista = this.monitoresFiltrados;
 
     if (lista.length === 0) {
       return [];
     }
 
-    const resultado: MonitorPrueba[] = [];
+    const resultado: Monitor[] = [];
 
     for (let i = 0; i < Math.min(3, lista.length); i++) {
       const posicion = (this.indiceActual + i) % lista.length;
@@ -73,12 +55,12 @@ export class Monitores {
     return resultado;
   }
 
-  actualizarBusqueda(termino: string) {
+  actualizarBusqueda(termino: string): void {
     this.terminoBusqueda = termino;
     this.indiceActual = 0;
   }
 
-  siguiente() {
+  siguiente(): void {
     const total = this.monitoresFiltrados.length;
 
     if (total > 1) {
@@ -86,7 +68,7 @@ export class Monitores {
     }
   }
 
-  anterior() {
+  anterior(): void {
     const total = this.monitoresFiltrados.length;
 
     if (total > 1) {
@@ -95,11 +77,52 @@ export class Monitores {
     }
   }
 
-  abrirModal() {
+  abrirModal(): void {
+    this.limpiarFormulario();
     this.modalAbierto = true;
   }
 
-  cerrarModal() {
+  cerrarModal(): void {
     this.modalAbierto = false;
+    this.limpiarFormulario();
+  }
+
+  guardarMonitor(): void {
+    const nombre = this.nuevoMonitor.name.trim();
+    const email = this.nuevoMonitor.email.trim();
+    const telefono = this.nuevoMonitor.phone.trim();
+
+    if (!nombre || !email || !telefono) {
+      return;
+    }
+
+    const nuevoId = this.monitores.length > 0
+      ? Math.max(...this.monitores.map(monitor => monitor.id ?? 0)) + 1
+      : 1;
+
+    const monitor: Monitor = {
+      id: nuevoId,
+      name: nombre,
+      email: email,
+      phone: telefono,
+      photo: ''
+    };
+
+    this.monitores.push(monitor);
+
+    this.monitorService.guardarMonitores(this.monitores);
+
+    this.terminoBusqueda = '';
+    this.indiceActual = Math.max(0, this.monitores.length - 3);
+
+    this.cerrarModal();
+  }
+
+  private limpiarFormulario(): void {
+    this.nuevoMonitor = {
+      name: '',
+      email: '',
+      phone: ''
+    };
   }
 }

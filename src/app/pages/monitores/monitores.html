@@ -1,6 +1,6 @@
+
 <section class="pagina-monitores">
 
-  <!-- Buscador y botón de añadir -->
   <div class="barra-superior">
 
     <app-buscador
@@ -19,7 +19,6 @@
 
   </div>
 
-  <!-- Carrusel de monitores -->
   <div class="zona-carrusel">
 
     <button
@@ -61,7 +60,6 @@
 
           </div>
 
-          <!-- Silueta básica, sin fotografía -->
           <svg
             class="icono-persona"
             viewBox="0 0 100 100"
@@ -72,7 +70,7 @@
           </svg>
 
           <p class="nombre-monitor">
-            {{ monitor.nombre }}
+            {{ monitor.name }}
           </p>
 
           <p class="email-monitor">
@@ -80,7 +78,7 @@
           </p>
 
           <p class="telefono-monitor">
-            {{ monitor.telefono }}
+            {{ monitor.phone }}
           </p>
 
         </article>
@@ -108,27 +106,68 @@
 
   </div>
 
-  <!-- Modal de prueba -->
   <app-modal
     [abierto]="modalAbierto"
     (cerrar)="cerrarModal()"
   >
-    <div class="contenido-modal-prueba">
+    <div class="formulario-monitor">
 
-      <svg class="icono-persona-modal" viewBox="0 0 100 100">
-        <circle cx="50" cy="27" r="16"></circle>
-        <path d="M15 85 C15 62 30 53 50 53 C70 53 85 62 85 85 Z"></path>
-      </svg>
+      <h3>Añadir monitor</h3>
 
-      <p>Prueba del modal de monitores</p>
+      <form #formulario="ngForm" (ngSubmit)="guardarMonitor()">
 
-      <button
-        class="boton-cancelar"
-        type="button"
-        (click)="cerrarModal()"
-      >
-        CANCELAR
-      </button>
+        <label for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          [(ngModel)]="nuevoMonitor.name"
+          placeholder="Nombre del monitor"
+          required
+        >
+
+        <label for="email">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="nuevoMonitor.email"
+          placeholder="correo@ejemplo.com"
+          required
+          email
+        >
+
+        <label for="telefono">Teléfono</label>
+        <input
+          id="telefono"
+          type="tel"
+          name="telefono"
+          [(ngModel)]="nuevoMonitor.phone"
+          placeholder="Teléfono"
+          required
+        >
+
+        <div class="botones-formulario">
+
+          <button
+            class="boton-cancelar"
+            type="button"
+            (click)="cerrarModal()"
+          >
+            CANCELAR
+          </button>
+
+          <button
+            class="boton-guardar"
+            type="submit"
+            [disabled]="formulario.invalid"
+          >
+            GUARDAR
+          </button>
+
+        </div>
+
+      </form>
 
     </div>
   </app-modal>
