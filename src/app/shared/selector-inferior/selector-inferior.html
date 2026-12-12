@@ -1,3 +1,4 @@
+
 <nav class="selector-inferior">
 
   <button
@@ -5,8 +6,16 @@
     [class.activa]="paginaActiva === 'actividades'"
     (click)="cambiarPagina('actividades')"
   >
-    <span class="icono">📅</span>
-    <span>Actividades</span>
+    <svg viewBox="0 0 32 32" class="icono">
+      <rect x="5" y="7" width="22" height="21" rx="2"></rect>
+      <path d="M10 3 V10"></path>
+      <path d="M22 3 V10"></path>
+      <path d="M5 13 H27"></path>
+      <circle cx="19" cy="21" r="6"></circle>
+      <path d="M19 18 V21 L22 23"></path>
+    </svg>
+
+    <span>ACTIVIDADES</span>
   </button>
 
   <button
@@ -14,8 +23,12 @@
     [class.activa]="paginaActiva === 'monitores'"
     (click)="cambiarPagina('monitores')"
   >
-    <span class="icono">👥</span>
-    <span>Monitores</span>
+    <svg viewBox="0 0 32 32" class="icono">
+      <circle cx="16" cy="9" r="6"></circle>
+      <path d="M4 29 C4 20 9 17 16 17 C23 17 28 20 28 29 Z"></path>
+    </svg>
+
+    <span>MONITORES</span>
   </button>
 
 </nav>

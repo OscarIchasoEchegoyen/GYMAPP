@@ -1,19 +1,27 @@
 @if (abierto) {
   <div class="overlay" (click)="cerrarModal()">
+
     <div class="modal" (click)="$event.stopPropagation()">
 
-      <div class="modal-header">
-        <h2>{{ titulo }}</h2>
+      @if (titulo !== '') {
+        <div class="modal-titulo">
+          <h2>{{ titulo }}</h2>
 
-        <button class="boton-cerrar" (click)="cerrarModal()">
-          &times;
-        </button>
-      </div>
+          <button
+            class="boton-cerrar"
+            type="button"
+            (click)="cerrarModal()"
+          >
+            &times;
+          </button>
+        </div>
+      }
 
       <div class="modal-contenido">
         <ng-content></ng-content>
       </div>
 
     </div>
+
   </div>
 }

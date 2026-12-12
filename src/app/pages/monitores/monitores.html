@@ -1,38 +1,136 @@
-<section class="pagina">
+<section class="pagina-monitores">
 
-  <h2>Monitores</h2>
+  <!-- Buscador y botón de añadir -->
+  <div class="barra-superior">
 
-  <p>Prueba de los componentes reutilizables.</p>
-
-  <div class="zona-buscador">
     <app-buscador
       placeholder="Buscar monitor..."
       (busquedaCambiada)="actualizarBusqueda($event)"
     ></app-buscador>
 
-    @if (terminoBusqueda !== '') {
-      <p class="resultado">
-        Texto introducido: {{ terminoBusqueda }}
-      </p>
-    }
+    <button
+      class="boton-anadir"
+      type="button"
+      (click)="abrirModal()"
+      aria-label="Añadir monitor"
+    >
+      +
+    </button>
+
   </div>
 
-  <button class="boton-modal" (click)="abrirModal()">
-    Abrir modal de prueba
-  </button>
+  <!-- Carrusel de monitores -->
+  <div class="zona-carrusel">
 
+    <button
+      class="flecha flecha-anterior"
+      type="button"
+      (click)="anterior()"
+      [disabled]="monitoresFiltrados.length <= 1"
+      aria-label="Monitores anteriores"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M15 4 L7 12 L15 20"></path>
+        <path d="M22 4 L14 12 L22 20"></path>
+      </svg>
+    </button>
+
+    <div class="lista-monitores">
+
+      @for (monitor of monitoresVisibles; track monitor.id) {
+
+        <article class="tarjeta-monitor">
+
+          <div class="acciones-monitor">
+
+            <span class="icono-accion" title="Eliminar monitor">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 7 H20"></path>
+                <path d="M9 7 V4 H15 V7"></path>
+                <path d="M7 7 L8 21 H16 L17 7"></path>
+                <path d="M10 10 V18"></path>
+                <path d="M14 10 V18"></path>
+              </svg>
+            </span>
+
+            <span class="icono-accion" title="Editar monitor">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 20 L8 19 L20 7 L17 4 L5 16 Z"></path>
+              </svg>
+            </span>
+
+          </div>
+
+          <!-- Silueta básica, sin fotografía -->
+          <svg
+            class="icono-persona"
+            viewBox="0 0 100 100"
+            aria-label="Icono de monitor"
+          >
+            <circle cx="50" cy="27" r="13"></circle>
+            <path d="M20 78 C20 60 33 51 50 51 C67 51 80 60 80 78 Z"></path>
+          </svg>
+
+          <p class="nombre-monitor">
+            {{ monitor.nombre }}
+          </p>
+
+          <p class="email-monitor">
+            {{ monitor.email }}
+          </p>
+
+          <p class="telefono-monitor">
+            {{ monitor.telefono }}
+          </p>
+
+        </article>
+
+      } @empty {
+        <p class="sin-resultados">
+          No se han encontrado monitores.
+        </p>
+      }
+
+    </div>
+
+    <button
+      class="flecha flecha-siguiente"
+      type="button"
+      (click)="siguiente()"
+      [disabled]="monitoresFiltrados.length <= 1"
+      aria-label="Monitores siguientes"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M9 4 L17 12 L9 20"></path>
+        <path d="M2 4 L10 12 L2 20"></path>
+      </svg>
+    </button>
+
+  </div>
+
+  <!-- Modal de prueba -->
   <app-modal
     [abierto]="modalAbierto"
-    titulo="Modal de prueba"
     (cerrar)="cerrarModal()"
   >
-    <p>El componente Modal funciona correctamente.</p>
+    <div class="contenido-modal-prueba">
 
-    <p>Este contenido se introduce desde la página de Monitores.</p>
+      <svg class="icono-persona-modal" viewBox="0 0 100 100">
+        <circle cx="50" cy="27" r="16"></circle>
+        <path d="M15 85 C15 62 30 53 50 53 C70 53 85 62 85 85 Z"></path>
+      </svg>
 
-    <button class="boton-modal" (click)="cerrarModal()">
-      Cerrar
-    </button>
+      <p>Prueba del modal de monitores</p>
+
+      <button
+        class="boton-cancelar"
+        type="button"
+        (click)="cerrarModal()"
+      >
+        CANCELAR
+      </button>
+
+    </div>
   </app-modal>
 
 </section>
