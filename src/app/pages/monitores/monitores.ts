@@ -19,6 +19,8 @@ export class Monitores {
   terminoBusqueda: string = '';
   indiceActual: number = 0;
   modalAbierto: boolean = false;
+  modoEdicion: boolean = false;
+  idMonitorEditando: number | null = null;
 
   nuevoMonitor = {
     name: '',
@@ -78,12 +80,29 @@ export class Monitores {
   }
 
   abrirModal(): void {
+    this.modoEdicion = false;
+    this.idMonitorEditando = null;
     this.limpiarFormulario();
+    this.modalAbierto = true;
+  }
+
+  editarMonitor(monitor: Monitor): void {
+    this.modoEdicion = true;
+    this.idMonitorEditando = monitor.id ?? null;
+
+    this.nuevoMonitor = {
+      name: monitor.name,
+      email: monitor.email,
+      phone: monitor.phone
+    };
+
     this.modalAbierto = true;
   }
 
   cerrarModal(): void {
     this.modalAbierto = false;
+    this.modoEdicion = false;
+    this.idMonitorEditando = null;
     this.limpiarFormulario();
   }
 
@@ -96,19 +115,37 @@ export class Monitores {
       return;
     }
 
-    const nuevoId = this.monitores.length > 0
-      ? Math.max(...this.monitores.map(monitor => monitor.id ?? 0)) + 1
-      : 1;
+    if (this.modoEdicion && this.idMonitorEditando !== null) {
 
-    const monitor: Monitor = {
-      id: nuevoId,
-      name: nombre,
-      email: email,
-      phone: telefono,
-      photo: ''
-    };
+      const indice = this.monitores.findIndex(
+        monitor => monitor.id === this.idMonitorEditando
+      );
 
-    this.monitores.push(monitor);
+      if (indice !== -1) {
+        this.monitores[indice] = {
+          ...this.monitores[indice],
+          name: nombre,
+          email: email,
+          phone: telefono
+        };
+      }
+
+    } else {
+
+      const nuevoId = this.monitores.length > 0
+        ? Math.max(...this.monitores.map(monitor => monitor.id ?? 0)) + 1
+        : 1;
+
+      const monitor: Monitor = {
+        id: nuevoId,
+        name: nombre,
+        email: email,
+        phone: telefono,
+        photo: ''
+      };
+
+      this.monitores.push(monitor);
+    }
 
     this.monitorService.guardarMonitores(this.monitores);
 

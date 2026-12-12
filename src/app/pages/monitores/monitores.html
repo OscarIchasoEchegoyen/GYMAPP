@@ -52,11 +52,17 @@
               </svg>
             </span>
 
-            <span class="icono-accion" title="Editar monitor">
+            <button
+              class="icono-accion"
+              type="button"
+              title="Editar monitor"
+              aria-label="Editar monitor"
+              (click)="editarMonitor(monitor)"
+            >
               <svg viewBox="0 0 24 24">
                 <path d="M4 20 L8 19 L20 7 L17 4 L5 16 Z"></path>
               </svg>
-            </span>
+            </button>
 
           </div>
 
@@ -112,7 +118,7 @@
   >
     <div class="formulario-monitor">
 
-      <h3>Añadir monitor</h3>
+      <h3>{{ modoEdicion ? 'Editar monitor' : 'Añadir monitor' }}</h3>
 
       <form #formulario="ngForm" (ngSubmit)="guardarMonitor()">
 
@@ -162,7 +168,7 @@
             type="submit"
             [disabled]="formulario.invalid"
           >
-            GUARDAR
+            {{ modoEdicion ? 'GUARDAR CAMBIOS' : 'GUARDAR' }}
           </button>
 
         </div>
