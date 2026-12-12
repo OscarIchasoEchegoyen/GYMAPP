@@ -1,4 +1,38 @@
 <section class="pagina">
+
   <h2>Monitores</h2>
-  <p>Gestión de monitores del gimnasio.</p>
+
+  <p>Prueba de los componentes reutilizables.</p>
+
+  <div class="zona-buscador">
+    <app-buscador
+      placeholder="Buscar monitor..."
+      (busquedaCambiada)="actualizarBusqueda($event)"
+    ></app-buscador>
+
+    @if (terminoBusqueda !== '') {
+      <p class="resultado">
+        Texto introducido: {{ terminoBusqueda }}
+      </p>
+    }
+  </div>
+
+  <button class="boton-modal" (click)="abrirModal()">
+    Abrir modal de prueba
+  </button>
+
+  <app-modal
+    [abierto]="modalAbierto"
+    titulo="Modal de prueba"
+    (cerrar)="cerrarModal()"
+  >
+    <p>El componente Modal funciona correctamente.</p>
+
+    <p>Este contenido se introduce desde la página de Monitores.</p>
+
+    <button class="boton-modal" (click)="cerrarModal()">
+      Cerrar
+    </button>
+  </app-modal>
+
 </section>

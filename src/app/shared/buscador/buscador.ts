@@ -1,9 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-buscador',
-  styleUrl: './buscador.scss',
+  imports: [],
   templateUrl: './buscador.html',
+  styleUrl: './buscador.scss'
 })
-export class Buscador {}
+export class Buscador {
+  @Input() placeholder: string = 'Buscar...';
+
+  @Output() busquedaCambiada = new EventEmitter<string>();
+
+  actualizarBusqueda(event: Event) {
+    const elemento = event.target as HTMLInputElement;
+
+    this.busquedaCambiada.emit(elemento.value);
+  }
+}

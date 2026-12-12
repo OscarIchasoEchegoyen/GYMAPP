@@ -1,1 +1,9 @@
-<p>buscador works!</p>
+<div class="buscador">
+  <span class="icono-busqueda">🔍</span>
+
+  <input
+    type="text"
+    [placeholder]="placeholder"
+    (input)="actualizarBusqueda($event)"
+  >
+</div>

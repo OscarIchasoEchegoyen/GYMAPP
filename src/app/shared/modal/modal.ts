@@ -1,9 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-modal',
-  styleUrl: './modal.scss',
+  imports: [],
   templateUrl: './modal.html',
+  styleUrl: './modal.scss'
 })
-export class Modal {}
+export class Modal {
+  @Input() abierto: boolean = false;
+  @Input() titulo: string = '';
+
+  @Output() cerrar = new EventEmitter<void>();
+
+  cerrarModal() {
+    this.cerrar.emit();
+  }
+}
