@@ -8,6 +8,7 @@ import { Monitor } from '../models/monitor';
 export class MonitorService {
 
   private readonly claveLocalStorage = 'monitores';
+  private readonly claveActividades = 'actividades';
 
   private monitoresIniciales: Monitor[] = [
     {
@@ -78,5 +79,49 @@ export class MonitorService {
       this.claveLocalStorage,
       JSON.stringify(monitores)
     );
+  }
+
+  tieneActividadesAsignadas(idMonitor: number): boolean {
+    const datosActividades = localStorage.getItem(this.claveActividades);
+
+    if (datosActividades === null) {
+      return false;
+    }
+
+    try {
+      const actividades: unknown = JSON.parse(datosActividades);
+
+      if (!Array.isArray(actividades)) {
+        return true;
+      }
+
+      for (const actividad of actividades) {
+        if (typeof actividad !== 'object' || actividad === null) {
+          return true;
+        }
+
+        const datos = actividad as {
+          monitors?: { id?: number }[];
+          monitors_id?: number[];
+        };
+
+        if (Array.isArray(datos.monitors)) {
+          if (datos.monitors.some(monitor => monitor?.id === idMonitor)) {
+            return true;
+          }
+        } else if (Array.isArray(datos.monitors_id)) {
+          if (datos.monitors_id.includes(idMonitor)) {
+            return true;
+          }
+        } else {
+          return true;
+        }
+      }
+
+      return false;
+
+    } catch {
+      return true;
+    }
   }
 }

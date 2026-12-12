@@ -22,6 +22,10 @@ export class Monitores {
   modoEdicion: boolean = false;
   idMonitorEditando: number | null = null;
 
+  modalBorradoAbierto: boolean = false;
+  monitorPendienteBorrado: Monitor | null = null;
+  borradoBloqueado: boolean = false;
+
   nuevoMonitor = {
     name: '',
     email: '',
@@ -116,7 +120,6 @@ export class Monitores {
     }
 
     if (this.modoEdicion && this.idMonitorEditando !== null) {
-
       const indice = this.monitores.findIndex(
         monitor => monitor.id === this.idMonitorEditando
       );
@@ -131,7 +134,6 @@ export class Monitores {
       }
 
     } else {
-
       const nuevoId = this.monitores.length > 0
         ? Math.max(...this.monitores.map(monitor => monitor.id ?? 0)) + 1
         : 1;
@@ -153,6 +155,44 @@ export class Monitores {
     this.indiceActual = Math.max(0, this.monitores.length - 3);
 
     this.cerrarModal();
+  }
+
+  abrirConfirmacionBorrado(monitor: Monitor): void {
+    this.monitorPendienteBorrado = monitor;
+    this.borradoBloqueado = false;
+    this.modalBorradoAbierto = true;
+  }
+
+  confirmarEliminacion(): void {
+    if (!this.monitorPendienteBorrado) {
+      return;
+    }
+
+    const id = this.monitorPendienteBorrado.id;
+
+    if (id === undefined || this.monitorService.tieneActividadesAsignadas(id)) {
+      this.borradoBloqueado = true;
+      return;
+    }
+
+    this.monitores = this.monitores.filter(
+      monitor => monitor.id !== id
+    );
+
+    this.monitorService.guardarMonitores(this.monitores);
+
+    this.indiceActual = Math.min(
+      this.indiceActual,
+      Math.max(0, this.monitoresFiltrados.length - 1)
+    );
+
+    this.cerrarConfirmacionBorrado();
+  }
+
+  cerrarConfirmacionBorrado(): void {
+    this.modalBorradoAbierto = false;
+    this.monitorPendienteBorrado = null;
+    this.borradoBloqueado = false;
   }
 
   private limpiarFormulario(): void {

@@ -299,3 +299,36 @@
   background: transparent;
   cursor: pointer;
 }
+
+.icono-accion {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.confirmacion-borrado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 5px;
+
+  p {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+  }
+}
+
+.boton-eliminar {
+  min-width: 105px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 15px;
+  background-color: #d95b5b;
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+}
