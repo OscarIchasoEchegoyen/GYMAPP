@@ -1,10 +1,172 @@
-.pagina {
-  h2 {
-    color: #333333;
-    font-size: 26px;
+
+.actividades-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 25px;
+  color: #777;
+  box-sizing: border-box;
+  padding: 8px;
+}
+
+/* CALENDARIO */
+
+.calendario {
+  align-self: start;
+  background: white;
+  padding: 7px;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px #00000012;
+}
+
+.calendario-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  strong {
+    font-size: 8px;
+    text-transform: capitalize;
+    color: #333;
   }
 
-  p {
-    color: #666666;
+  button {
+    border: 1px solid #ddd;
+    background: white;
+    color: #777;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    line-height: 12px;
+    padding: 0;
   }
+}
+
+.calendario-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+}
+
+.nombre-dia {
+  font-size: 7px;
+  color: #777;
+  padding: 3px 0;
+}
+
+.dia {
+  border: none;
+  background: white;
+  color: #555;
+  font-size: 8px;
+  height: 14px;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 2px;
+
+  &:hover {
+    background: #f5dddd;
+  }
+
+  &.seleccionado {
+    background: #dc5b5e;
+    color: white;
+  }
+}
+
+.dia-vacio {
+  height: 14px;
+}
+
+/* AGENDA */
+
+.agenda {
+  min-width: 0;
+}
+
+.agenda-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 10px;
+
+  h2 {
+    flex: 1;
+    text-align: center;
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: 400;
+    text-transform: capitalize;
+    margin: 0;
+    color: #777;
+  }
+}
+
+.flecha-fecha {
+  border: none;
+  background: transparent;
+  color: #dc5b5e;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 3px;
+}
+
+.lista-horarios {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.fila-horario {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr);
+  min-height: 59px;
+}
+
+.hora {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  font-size: 12px;
+  color: #222;
+  line-height: 1.2;
+}
+
+.contenido-horario {
+  min-width: 0;
+  background: #dedede;
+  min-height: 59px;
+  position: relative;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 550px) {
+
+  .actividades-container {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 10px;
+    padding: 4px;
+  }
+
+  .agenda-cabecera h2 {
+    font-size: 14px;
+  }
+
+  .flecha-fecha {
+    font-size: 20px;
+  }
+
+  .fila-horario {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
 }

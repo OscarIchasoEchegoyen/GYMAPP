@@ -1,4 +1,97 @@
-<section class="pagina">
-  <h2>Actividades</h2>
-  <p>Gestión de actividades del gimnasio.</p>
+
+<section class="actividades-container">
+
+  <!-- Calendario mensual -->
+  <aside class="calendario">
+
+    <div class="calendario-cabecera">
+      <button
+        type="button"
+        (click)="cambiarMes(-1)"
+        aria-label="Mes anterior">
+        ‹
+      </button>
+
+      <strong>{{ nombreMes }}</strong>
+
+      <button
+        type="button"
+        (click)="cambiarMes(1)"
+        aria-label="Mes siguiente">
+        ›
+      </button>
+    </div>
+
+    <div class="calendario-dias">
+
+      @for (dia of diasSemana; track dia) {
+        <span class="nombre-dia">{{ dia }}</span>
+      }
+
+      @for (dia of diasCalendario; track $index) {
+
+        @if (dia === null) {
+          <span class="dia-vacio"></span>
+        } @else {
+          <button
+            type="button"
+            class="dia"
+            [class.seleccionado]="esDiaSeleccionado(dia)"
+            (click)="seleccionarDia(dia)">
+            {{ dia }}
+          </button>
+        }
+
+      }
+
+    </div>
+
+  </aside>
+
+  <!-- Agenda diaria -->
+  <section class="agenda">
+
+    <div class="agenda-cabecera">
+
+      <button
+        type="button"
+        class="flecha-fecha"
+        (click)="cambiarDia(-1)"
+        aria-label="Día anterior">
+        ‹
+      </button>
+
+      <h2>{{ fechaLegible }}</h2>
+
+      <button
+        type="button"
+        class="flecha-fecha"
+        (click)="cambiarDia(1)"
+        aria-label="Día siguiente">
+        ›
+      </button>
+
+    </div>
+
+    <div class="lista-horarios">
+
+      @for (horario of horarios; track horario.inicio) {
+
+        <div class="fila-horario">
+
+          <div class="hora">
+            <span>{{ horario.inicio }}</span>
+            <span>{{ horario.fin }}</span>
+          </div>
+
+          <div class="contenido-horario"></div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
 </section>
