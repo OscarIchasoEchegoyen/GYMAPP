@@ -58,7 +58,7 @@
         class="flecha-fecha"
         (click)="cambiarDia(-1)"
         aria-label="Día anterior">
-        ‹
+        «
       </button>
 
       <h2>{{ fechaLegible }}</h2>
@@ -68,11 +68,12 @@
         class="flecha-fecha"
         (click)="cambiarDia(1)"
         aria-label="Día siguiente">
-        ›
+        »
       </button>
 
     </div>
 
+    <!-- Horarios -->
     <div class="lista-horarios">
 
       @for (horario of horarios; track horario.inicio) {
@@ -84,7 +85,20 @@
             <span>{{ horario.fin }}</span>
           </div>
 
-          <div class="contenido-horario"></div>
+          <div class="contenido-horario">
+
+            <button
+              type="button"
+              class="bloque-libre"
+              [attr.aria-label]="'Añadir actividad de ' + horario.inicio + ' a ' + horario.fin"
+              (click)="seleccionarHorario(horario.inicio, horario.fin)">
+
+              <span class="texto-libre">FREE</span>
+              <span class="mas">+</span>
+
+            </button>
+
+          </div>
 
         </div>
 

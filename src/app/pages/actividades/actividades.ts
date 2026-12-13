@@ -12,6 +12,8 @@ export class Actividades {
   fechaActual = new Date();
   mesCalendario = new Date();
 
+  horarioSeleccionado: string | null = null;
+
   diasSemana = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
   horarios = [
@@ -72,6 +74,8 @@ export class Actividades {
       this.mesCalendario.getMonth(),
       dia
     );
+
+    this.horarioSeleccionado = null;
   }
 
   esDiaSeleccionado(dia: number): boolean {
@@ -94,5 +98,11 @@ export class Actividades {
       nuevaFecha.getMonth(),
       1
     );
+
+    this.horarioSeleccionado = null;
+  }
+
+  seleccionarHorario(inicio: string, fin: string): void {
+    this.horarioSeleccionado = `${inicio}-${fin}`;
   }
 }

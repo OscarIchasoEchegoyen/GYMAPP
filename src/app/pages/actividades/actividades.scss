@@ -118,6 +118,8 @@
   padding: 0 3px;
 }
 
+/* FILAS DE HORARIOS */
+
 .lista-horarios {
   display: flex;
   flex-direction: column;
@@ -127,7 +129,7 @@
 .fila-horario {
   display: grid;
   grid-template-columns: 45px minmax(0, 1fr);
-  min-height: 59px;
+  min-height: 66px;
 }
 
 .hora {
@@ -143,8 +145,45 @@
 .contenido-horario {
   min-width: 0;
   background: #dedede;
-  min-height: 59px;
+  min-height: 66px;
   position: relative;
+}
+
+/* BLOQUES LIBRES */
+
+.bloque-libre {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 66px;
+  border: none;
+  background: #27833e;
+  color: white;
+  position: relative;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+
+  .texto-libre {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .mas {
+    position: absolute;
+    right: 9px;
+    top: 0;
+    color: #dc5b5e;
+    font-size: 29px;
+    font-weight: 300;
+    line-height: 30px;
+  }
+
+  &:hover {
+    background: #216f35;
+  }
 }
 
 /* ADAPTACIÓN A MÓVILES */
