@@ -1,59 +1,168 @@
-# GymApp
+# 4V GYM
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplicación web desarrollada con Angular para la gestión de actividades y monitores de un gimnasio. Permite organizar las clases por días y horarios, gestionar los monitores y asignarlos a las distintas actividades.
 
-## Development server
+## 1. Tecnologías utilizadas
 
-To start a local development server, run:
+- **Angular 22.3.0**: framework de desarrollo.
+- **TypeScript**: lenguaje de programación.
+- **HTML5**: estructura de las páginas.
+- **SCSS**: estilos y diseño visual.
+- **LocalStorage**: almacenamiento de actividades, tipos de actividad y monitores en el navegador.
+- **Git y GitHub**: control de versiones y alojamiento del proyecto.
+
+### Entorno de desarrollo
+
+Versiones utilizadas durante el desarrollo:
+
+| Herramienta | Versión |
+|---|---|
+| Node.js | 24.21.0 |
+| npm | 11.19.0 |
+| Angular CLI | 22.3.0 |
+| Git | 2.55.0 |
+
+## 2. Instalación y ejecución
+
+### Requisitos previos
+
+Es necesario tener instalados:
+
+- Node.js.
+- npm.
+- Angular CLI.
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/OscarIchasoEchegoyen/GYMAPP.git
+```
+
+Acceder a la carpeta del proyecto:
+
+```bash
+cd GYMAPP
+```
+
+### Instalar dependencias
+
+```bash
+npm install
+```
+
+### Ejecutar la aplicación
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abrir el navegador en:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+La aplicación se actualizará automáticamente al guardar los cambios en el código.
 
-```bash
-ng generate --help
-```
+## 3. Funcionalidades
 
-## Building
+### 3.1. Navegación principal
 
-To build the project run:
+La aplicación dispone de una cabecera con la identidad visual de 4V GYM y un selector inferior que permite cambiar entre las dos páginas principales:
 
-```bash
-ng build
-```
+- Actividades.
+- Monitores.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### 3.2. Gestión de actividades
 
-## Running unit tests
+La página de actividades permite:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Consultar un calendario mensual.
+- Seleccionar un día concreto.
+- Avanzar y retroceder entre días.
+- Consultar los tres horarios disponibles:
+  - Mañana: 10:00 - 11:30.
+  - Mediodía: 13:30 - 15:00.
+  - Tarde: 17:30 - 19:00.
+- Crear actividades en los horarios libres.
+- Editar actividades existentes.
+- Eliminar actividades.
+- Asignar monitores según el tipo de actividad.
 
-```bash
-ng test
-```
+Los tipos de actividad iniciales son:
 
-## Running end-to-end tests
+| Actividad | Número de monitores |
+|---|---:|
+| BodyPump | 2 |
+| Spinning | 1 |
+| Yoga | 1 |
+| Zumba | 1 |
+| Pilates | 1 |
 
-For end-to-end (e2e) testing, run:
+También se realizan comprobaciones para evitar que un mismo monitor esté asignado a actividades que coincidan en horario y para impedir que se creen dos actividades en la misma franja horaria.
 
-```bash
-ng e2e
-```
+### 3.3. Gestión de monitores
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+La página de monitores permite:
 
-## Additional Resources
+- Consultar los monitores registrados.
+- Buscar monitores por nombre.
+- Añadir nuevos monitores.
+- Editar sus datos.
+- Eliminar monitores.
+- Consultar sus datos de contacto.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+No se permite eliminar un monitor que tenga actividades asignadas.
+
+## 4. Almacenamiento de datos
+
+La aplicación utiliza LocalStorage para conservar los datos en el navegador, sin necesidad de un servidor o base de datos externa.
+
+Se utilizan las siguientes claves:
+
+| Clave | Información almacenada |
+|---|---|
+| `monitores` | Monitores registrados. |
+| `actividades` | Actividades creadas y sus asignaciones. |
+| `tiposActividad` | Tipos de actividad disponibles. |
+
+Los datos permanecen guardados al cerrar o actualizar la página, siempre que no se borren los datos del navegador.
+
+**Importante:** los datos se almacenan localmente en el navegador. No se sincronizan entre diferentes dispositivos o navegadores.
+
+## 5. Estructura del proyecto
+
+La aplicación está organizada en modelos, servicios, páginas y componentes compartidos para facilitar el mantenimiento y la reutilización del código.
+
+```text
+src/
+└── app/
+    ├── core/
+    │   ├── models/
+    │   │   ├── actividad.ts
+    │   │   ├── monitor.ts
+    │   │   └── tipo-actividad.ts
+    │   │
+    │   └── services/
+    │       ├── actividad.ts
+    │       └── monitor.ts
+    │
+    ├── pages/
+    │   ├── actividades/
+    │   │   ├── actividad-card/
+    │   │   ├── actividades.html
+    │   │   ├── actividades.scss
+    │   │   └── actividades.ts
+    │   │
+    │   └── monitores/
+    │       ├── monitor-card/
+    │       ├── monitores.html
+    │       ├── monitores.scss
+    │       └── monitores.ts
+    │
+    ├── shared/
+    │   ├── buscador/
+    │   ├── header/
+    │   ├── modal/
+    │   └── selector-inferior/
+   
