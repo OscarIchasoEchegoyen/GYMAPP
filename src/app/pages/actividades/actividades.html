@@ -5,19 +5,13 @@
   <aside class="calendario">
 
     <div class="calendario-cabecera">
-      <button
-        type="button"
-        (click)="cambiarMes(-1)"
-        aria-label="Mes anterior">
+      <button type="button" (click)="cambiarMes(-1)" aria-label="Mes anterior">
         ‹
       </button>
 
       <strong>{{ nombreMes }}</strong>
 
-      <button
-        type="button"
-        (click)="cambiarMes(1)"
-        aria-label="Mes siguiente">
+      <button type="button" (click)="cambiarMes(1)" aria-label="Mes siguiente">
         ›
       </button>
     </div>
@@ -29,7 +23,6 @@
       }
 
       @for (dia of diasCalendario; track $index) {
-
         @if (dia === null) {
           <span class="dia-vacio"></span>
         } @else {
@@ -41,11 +34,9 @@
             {{ dia }}
           </button>
         }
-
       }
 
     </div>
-
   </aside>
 
   <!-- Agenda diaria -->
@@ -87,25 +78,111 @@
 
           <div class="contenido-horario">
 
-            <button
-              type="button"
-              class="bloque-libre"
-              [attr.aria-label]="'Añadir actividad de ' + horario.inicio + ' a ' + horario.fin"
-              (click)="seleccionarHorario(horario.inicio, horario.fin)">
+            @if (obtenerActividad(horario.inicio); as actividad) {
 
-              <span class="texto-libre">FREE</span>
-              <span class="mas">+</span>
+              <app-actividad-card
+                [actividad]="actividad"
+                (editar)="editarActividad($event)"
+                (eliminar)="eliminarActividad($event)">
+              </app-actividad-card>
 
-            </button>
+            } @else {
+
+              <button
+                type="button"
+                class="bloque-libre"
+                [attr.aria-label]="'Añadir actividad de ' + horario.inicio + ' a ' + horario.fin"
+                (click)="seleccionarHorario(horario.inicio, horario.fin)">
+
+                <span class="texto-libre">FREE</span>
+                <span class="mas">+</span>
+
+              </button>
+
+            }
 
           </div>
-
         </div>
 
       }
 
     </div>
-
   </section>
-
 </section>
+
+<!-- Formulario de actividad -->
+<app-modal
+  [abierto]="modalAbierto"
+  (cerrar)="cerrarModal()">
+
+  <div class="formulario-actividad">
+
+    <h3>{{ actividadEnEdicion ? 'Editar actividad' : 'PopUp Actividad' }}</h3>
+
+    <form #formulario="ngForm" (ngSubmit)="guardarActividad()">
+
+      <label for="tipoActividad">Tipo de actividad</label>
+
+      <select
+        id="tipoActividad"
+        name="tipoActividad"
+        [ngModel]="tipoSeleccionado"
+        (ngModelChange)="cambiarTipo($event)"
+        required>
+
+        <option [ngValue]="0">Tipo Actividad</option>
+
+        @for (tipo of tipos; track tipo.id) {
+          <option [ngValue]="tipo.id">{{ tipo.name }}</option>
+        }
+
+      </select>
+
+      @for (posicion of posicionesMonitores; track posicion) {
+
+        <label [for]="'monitor' + posicion">
+          Monitor {{ posicion + 1 }}
+        </label>
+
+        <select
+          [id]="'monitor' + posicion"
+          [name]="'monitor' + posicion"
+          [ngModel]="obtenerMonitor(posicion)"
+          (ngModelChange)="seleccionarMonitor(posicion, $event)"
+          required>
+
+          <option [ngValue]="0">Seleccionar monitor</option>
+
+          @for (monitor of monitores; track monitor.id) {
+            <option
+              [ngValue]="monitor.id"
+              [disabled]="monitoresSeleccionados.includes(monitor.id!) && obtenerMonitor(posicion) !== monitor.id">
+              {{ monitor.name }}
+            </option>
+          }
+
+        </select>
+      }
+
+      <div class="botones-formulario">
+
+        <button
+          class="boton-cancelar"
+          type="button"
+          (click)="cerrarModal()">
+          CANCELAR
+        </button>
+
+        <button
+          class="boton-aceptar"
+          type="submit"
+          [disabled]="!formularioValido()">
+          ACEPTAR
+        </button>
+
+      </div>
+
+    </form>
+  </div>
+
+</app-modal>

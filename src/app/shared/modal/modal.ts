@@ -1,3 +1,4 @@
+
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
@@ -7,12 +8,13 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrl: './modal.scss'
 })
 export class Modal {
-  @Input() abierto: boolean = false;
+
   @Input() titulo: string = '';
+  @Input() abierto: boolean = false;
 
   @Output() cerrar = new EventEmitter<void>();
 
-  cerrarModal() {
+  cerrarModal(): void {
     this.cerrar.emit();
   }
 }

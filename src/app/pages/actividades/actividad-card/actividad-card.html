@@ -1,0 +1,58 @@
+
+<article class="actividad-card">
+
+  <!-- Monitores asignados -->
+  <div class="monitores">
+
+    @for (monitor of actividad.monitors; track monitor.id) {
+
+      <div class="monitor">
+
+        <div class="icono-persona">
+          <span></span>
+        </div>
+
+        <span class="nombre-monitor">
+          {{ monitor.name }}
+        </span>
+
+      </div>
+
+    }
+
+  </div>
+
+  <!-- Icono del tipo de actividad -->
+  <div class="icono-actividad">
+    <span>{{ obtenerIconoActividad() }}</span>
+  </div>
+
+  <!-- Acciones -->
+  <div class="acciones">
+
+    <button
+      type="button"
+      class="eliminar"
+      title="Eliminar actividad"
+      aria-label="Eliminar actividad"
+      (click)="eliminar.emit(actividad)">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/>
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="editar"
+      title="Editar actividad"
+      aria-label="Editar actividad"
+      (click)="editar.emit(actividad)">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4 4 16.5Z"/>
+        <path d="m14.5 6 3.5 3.5"/>
+      </svg>
+    </button>
+
+  </div>
+
+</article>

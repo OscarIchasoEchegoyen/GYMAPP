@@ -209,3 +209,78 @@
   }
 
 }
+
+
+/* FORMULARIO DE ACTIVIDADES */
+
+.formulario-actividad {
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+
+  h3 {
+    margin: 0 0 20px;
+    color: #555;
+    font-size: 18px;
+    font-weight: normal;
+    text-align: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  label {
+    color: #555;
+    font-size: 12px;
+  }
+
+  select {
+    width: 100%;
+    height: 34px;
+    padding: 6px 9px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+    color: #555;
+    font-size: 12px;
+    outline: none;
+
+    &:focus {
+      border-color: #d95b5b;
+    }
+  }
+}
+
+.botones-formulario {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+
+  button {
+    min-width: 105px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 15px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+}
+
+.boton-aceptar {
+  background-color: #d95b5b;
+  color: white;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.boton-cancelar {
+  background-color: #d95b5b;
+  color: white;
+}
