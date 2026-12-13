@@ -19,7 +19,6 @@ import { ActividadCard } from './actividad-card/actividad-card';
   styleUrl: './actividades.scss'
 })
 export class Actividades {
-
   fechaActual = new Date();
   mesCalendario = new Date();
 
@@ -27,6 +26,7 @@ export class Actividades {
   actividadEnEdicion: Actividad | null = null;
 
   modalAbierto = false;
+  mensajeError = '';
 
   tipos: TipoActividad[] = [];
   monitores: Monitor[] = [];
@@ -80,8 +80,8 @@ export class Actividades {
 
     const primerDia = new Date(año, mes, 1).getDay();
     const desplazamiento = (primerDia + 6) % 7;
-
     const numeroDias = new Date(año, mes + 1, 0).getDate();
+
     const dias: (number | null)[] = [];
 
     for (let i = 0; i < desplazamiento; i++) {
@@ -131,11 +131,9 @@ export class Actividades {
   }
 
   esDiaSeleccionado(dia: number): boolean {
-    return (
-      this.fechaActual.getDate() === dia &&
+    return this.fechaActual.getDate() === dia &&
       this.fechaActual.getMonth() === this.mesCalendario.getMonth() &&
-      this.fechaActual.getFullYear() === this.mesCalendario.getFullYear()
-    );
+      this.fechaActual.getFullYear() === this.mesCalendario.getFullYear();
   }
 
   cambiarDia(cantidad: number): void {
@@ -144,7 +142,6 @@ export class Actividades {
     nuevaFecha.setDate(nuevaFecha.getDate() + cantidad);
 
     this.fechaActual = nuevaFecha;
-
     this.mesCalendario = new Date(
       nuevaFecha.getFullYear(),
       nuevaFecha.getMonth(),
@@ -161,6 +158,7 @@ export class Actividades {
 
     this.tipoSeleccionado = 0;
     this.monitoresSeleccionados = [];
+    this.mensajeError = '';
 
     this.modalAbierto = true;
   }
@@ -173,15 +171,18 @@ export class Actividades {
 
     this.tipoSeleccionado = actividad.activity_type.id;
 
-    this.monitoresSeleccionados = actividad.monitors
-      .map(monitor => monitor.id ?? 0);
+    this.monitoresSeleccionados = actividad.monitors.map(
+      monitor => monitor.id ?? 0
+    );
 
+    this.mensajeError = '';
     this.modalAbierto = true;
   }
 
   cambiarTipo(id: number): void {
     this.tipoSeleccionado = id;
     this.monitoresSeleccionados = [];
+    this.mensajeError = '';
   }
 
   obtenerMonitor(posicion: number): number {
@@ -194,6 +195,7 @@ export class Actividades {
     seleccionados[posicion] = id;
 
     this.monitoresSeleccionados = seleccionados;
+    this.mensajeError = '';
   }
 
   formularioValido(): boolean {
@@ -218,8 +220,62 @@ export class Actividades {
     return new Set(this.monitoresSeleccionados).size === cantidad;
   }
 
+  private existeConflictoHorario(): boolean {
+    if (!this.horarioSeleccionado) {
+      return false;
+    }
+
+    const [inicio, fin] = this.horarioSeleccionado.split('-');
+
+    const nuevaFechaInicio = new Date(
+      `${this.fechaSeleccionada}T${inicio}:00`
+    ).getTime();
+
+    const nuevaFechaFin = new Date(
+      `${this.fechaSeleccionada}T${fin}:00`
+    ).getTime();
+
+    const actividades = this.actividadService.obtenerActividades();
+
+    return actividades.some(actividad => {
+      // No comparar una actividad consigo misma al editarla.
+      if (actividad.id === this.actividadEnEdicion?.id) {
+        return false;
+      }
+
+      // Comprobar si comparten algún monitor.
+      const monitoresCoincidentes = actividad.monitors.some(monitor =>
+        this.monitoresSeleccionados.includes(monitor.id ?? 0)
+      );
+
+      if (!monitoresCoincidentes) {
+        return false;
+      }
+
+      const actividadInicio = new Date(
+        actividad.date_start
+      ).getTime();
+
+      const actividadFin = new Date(
+        actividad.date_end
+      ).getTime();
+
+      // Dos actividades coinciden si sus intervalos se solapan.
+      return nuevaFechaInicio < actividadFin &&
+        nuevaFechaFin > actividadInicio;
+    });
+  }
+
   guardarActividad(): void {
+    this.mensajeError = '';
+
     if (!this.formularioValido() || !this.horarioSeleccionado) {
+      return;
+    }
+
+    if (this.existeConflictoHorario()) {
+      this.mensajeError =
+        'Uno de los monitores ya tiene otra actividad asignada en ese horario.';
       return;
     }
 
@@ -240,7 +296,6 @@ export class Actividades {
     const actividades = this.actividadService.obtenerActividades();
 
     if (this.actividadEnEdicion) {
-
       const actividadActualizada: Actividad = {
         ...this.actividadEnEdicion,
         activity_type: tipo,
@@ -256,9 +311,7 @@ export class Actividades {
       if (indice !== -1) {
         actividades[indice] = actividadActualizada;
       }
-
     } else {
-
       const nuevoId = actividades.length > 0
         ? Math.max(...actividades.map(actividad => actividad.id)) + 1
         : 1;
@@ -275,6 +328,7 @@ export class Actividades {
     }
 
     this.actividadService.guardarActividades(actividades);
+
     this.cerrarModal();
   }
 
@@ -300,5 +354,6 @@ export class Actividades {
     this.horarioSeleccionado = null;
     this.tipoSeleccionado = 0;
     this.monitoresSeleccionados = [];
+    this.mensajeError = '';
   }
 }

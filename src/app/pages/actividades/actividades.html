@@ -3,7 +3,6 @@
 
   <!-- Calendario mensual -->
   <aside class="calendario">
-
     <div class="calendario-cabecera">
       <button type="button" (click)="cambiarMes(-1)" aria-label="Mes anterior">
         ‹
@@ -17,7 +16,6 @@
     </div>
 
     <div class="calendario-dias">
-
       @for (dia of diasSemana; track dia) {
         <span class="nombre-dia">{{ dia }}</span>
       }
@@ -35,7 +33,6 @@
           </button>
         }
       }
-
     </div>
   </aside>
 
@@ -43,7 +40,6 @@
   <section class="agenda">
 
     <div class="agenda-cabecera">
-
       <button
         type="button"
         class="flecha-fecha"
@@ -61,14 +57,11 @@
         aria-label="Día siguiente">
         »
       </button>
-
     </div>
 
     <!-- Horarios -->
     <div class="lista-horarios">
-
       @for (horario of horarios; track horario.inicio) {
-
         <div class="fila-horario">
 
           <div class="hora">
@@ -77,17 +70,13 @@
           </div>
 
           <div class="contenido-horario">
-
             @if (obtenerActividad(horario.inicio); as actividad) {
-
               <app-actividad-card
                 [actividad]="actividad"
                 (editar)="editarActividad($event)"
                 (eliminar)="eliminarActividad($event)">
               </app-actividad-card>
-
             } @else {
-
               <button
                 type="button"
                 class="bloque-libre"
@@ -98,14 +87,11 @@
                 <span class="mas">+</span>
 
               </button>
-
             }
-
           </div>
+
         </div>
-
       }
-
     </div>
   </section>
 </section>
@@ -117,11 +103,15 @@
 
   <div class="formulario-actividad">
 
-    <h3>{{ actividadEnEdicion ? 'Editar actividad' : 'PopUp Actividad' }}</h3>
+    <h3>
+      {{ actividadEnEdicion ? 'Editar actividad' : 'PopUp Actividad' }}
+    </h3>
 
     <form #formulario="ngForm" (ngSubmit)="guardarActividad()">
 
-      <label for="tipoActividad">Tipo de actividad</label>
+      <label for="tipoActividad">
+        Tipo de actividad
+      </label>
 
       <select
         id="tipoActividad"
@@ -133,13 +123,13 @@
         <option [ngValue]="0">Tipo Actividad</option>
 
         @for (tipo of tipos; track tipo.id) {
-          <option [ngValue]="tipo.id">{{ tipo.name }}</option>
+          <option [ngValue]="tipo.id">
+            {{ tipo.name }}
+          </option>
         }
-
       </select>
 
       @for (posicion of posicionesMonitores; track posicion) {
-
         <label [for]="'monitor' + posicion">
           Monitor {{ posicion + 1 }}
         </label>
@@ -151,17 +141,31 @@
           (ngModelChange)="seleccionarMonitor(posicion, $event)"
           required>
 
-          <option [ngValue]="0">Seleccionar monitor</option>
+          <option [ngValue]="0">
+            Seleccionar monitor
+          </option>
 
           @for (monitor of monitores; track monitor.id) {
             <option
               [ngValue]="monitor.id"
               [disabled]="monitoresSeleccionados.includes(monitor.id!) && obtenerMonitor(posicion) !== monitor.id">
+
               {{ monitor.name }}
+
             </option>
           }
-
         </select>
+      }
+
+      <!-- Aviso de conflicto de horarios -->
+      @if (mensajeError) {
+        <p
+          class="mensaje-error"
+          style="margin: 8px 0 0; color: #d32f2f; font-size: 12px; text-align: center;">
+
+          {{ mensajeError }}
+
+        </p>
       }
 
       <div class="botones-formulario">
@@ -181,8 +185,6 @@
         </button>
 
       </div>
-
     </form>
   </div>
-
 </app-modal>
